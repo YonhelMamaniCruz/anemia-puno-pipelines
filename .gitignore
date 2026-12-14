@@ -1,0 +1,15 @@
+# Entorno virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Archivos .sav descomprimidos (se regeneran desde los .zip de data/raw)
+data/raw/*.sav
+data/raw/*/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
