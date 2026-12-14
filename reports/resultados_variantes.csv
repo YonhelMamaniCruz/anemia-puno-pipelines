@@ -1,0 +1,5 @@
+configuracion,roc_auc,roc_auc_de,f1,f1_de,recall,recall_de,precision,precision_de,accuracy,accuracy_de,converge
+media + escalado + variables nuevas (base),0.653,0.047,0.651,0.044,0.622,0.065,0.686,0.043,0.615,0.041,sí
+mediana + escalado + variables nuevas,0.653,0.047,0.651,0.043,0.622,0.065,0.686,0.042,0.614,0.04,sí
+media + SIN escalado + variables nuevas,0.655,0.047,0.652,0.043,0.625,0.064,0.687,0.043,0.616,0.041,no
+media + escalado + SIN variables nuevas,0.661,0.043,0.658,0.04,0.629,0.059,0.695,0.04,0.623,0.038,sí

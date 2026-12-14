@@ -22,7 +22,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder, StandardScaler, TargetEncoder
 
 # --- Variables predictoras (X) ----------------------------------------------
 # Ninguna se deriva de la hemoglobina: eso sería fuga de datos.
@@ -112,13 +112,20 @@ class CreadorVariables(BaseEstimator, TransformerMixin):
 
 # --- Construcción del Pipeline -----------------------------------------------
 
-def construir_pipeline(modelo=None, imputacion="mean", escalar=True, variables_nuevas=True):
+def construir_pipeline(modelo=None, imputacion="mean", escalar=True, variables_nuevas=True,
+                       numericas_extra=(), codificar_conglomerado=False):
     """Arma el Pipeline completo.
 
     modelo:           estimador de scikit-learn (por defecto, regresión logística).
     imputacion:       "mean" (media) o "median" (mediana) para las numéricas.
     escalar:          True usa StandardScaler; False deja los números como están.
     variables_nuevas: True incluye el transformador propio.
+    numericas_extra:  columnas numéricas adicionales. Solo se usa en la
+                      demostración de fuga de datos (Etapa 8); el modelo real
+                      no la usa.
+    codificar_conglomerado: True agrega el conglomerado (la comunidad del niño)
+                      codificado con TargetEncoder: cada comunidad se reemplaza
+                      por su % de anemia aprendido SOLO con entrenamiento.
     """
     if modelo is None:
         modelo = LogisticRegression(max_iter=1000)
@@ -133,10 +140,16 @@ def construir_pipeline(modelo=None, imputacion="mean", escalar=True, variables_n
     ])
 
     columnas_categoricas = VARIABLES_CATEGORICAS + (VARIABLES_NUEVAS if variables_nuevas else [])
-    preprocesar = ColumnTransformer([
-        ("num", numericas, VARIABLES_NUMERICAS),
+    transformadores = [
+        ("num", numericas, VARIABLES_NUMERICAS + list(numericas_extra)),
         ("cat", categoricas, columnas_categoricas),
-    ])
+    ]
+    if codificar_conglomerado:
+        # TargetEncoder usa la variable objetivo (y) para codificar: por eso
+        # es justo el tipo de paso que DEBE ir dentro del Pipeline.
+        transformadores.append(
+            ("comunidad", TargetEncoder(target_type="binary", random_state=0), ["conglomerado"]))
+    preprocesar = ColumnTransformer(transformadores)
 
     pasos = []
     if variables_nuevas:
