@@ -23,6 +23,8 @@ TABLAS = {
     "rech6": ("691-Modulo74.zip", "Modulo74/RECH6.SAV"),
     # Hogar: región (HV024, Puno = 21), área (HV025), altitud en metros (HV040)
     "rech0": ("691-Modulo64.zip", "Modulo64/RECH0.SAV"),
+    # Miembros del hogar: si durmió en la vivienda la noche anterior (HV103)
+    "rech1": ("691-Modulo64.zip", "Modulo64/RECH1.sav"),
     # Vivienda: agua, desagüe, piso, combustible, índice de riqueza (HV270)
     "rech23": ("691-Modulo65.zip", "Modulo65/RECH23.SAV"),
     # Mujer en edad fértil (madre): edad (V012) y educación (V106)
@@ -83,7 +85,7 @@ def etiquetas(nombre):
 
 
 def cargar_todo():
-    """Carga las cinco tablas del proyecto y las devuelve en un diccionario."""
+    """Carga las tablas del proyecto y las devuelve en un diccionario."""
     return {nombre: leer_tabla(nombre) for nombre in TABLAS}
 
 

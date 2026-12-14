@@ -2,12 +2,13 @@
 Etapa 3: integración de los módulos de la ENDES 2019 y filtro de Puno.
 
 Cada fila del resultado es UN NIÑO de 6 a 59 meses que vive en Puno, con:
-  - sus datos (RECH6),
+  - sus datos (RECH6) y si durmió en la vivienda la noche anterior (RECH1),
   - los datos de su hogar (RECH0) y de su vivienda (RECH23),
   - los datos de su madre (REC0111 y REC91), si la madre fue entrevistada.
 
 Llaves de unión (verificadas con los datos):
   - hhid:   identifica al hogar. Une RECH6, RECH0 y RECH23.
+  - hhid + hc0 (número de orden del niño) = hhid + hvidx en RECH1.
   - caseid: identifica a la mujer entrevistada. Es el hhid seguido del número
             de línea de la mujer escrito en 3 caracteres alineados a la derecha.
             Ejemplo: hhid '      000100201' + línea 2 -> '      000100201  2'.
@@ -46,6 +47,11 @@ COLUMNAS = {
         "hv040",         # altitud del conglomerado en metros
         "hv009",         # número de personas en el hogar
         "hv014",         # número de niños menores de 5 años
+    ],
+    "rech1": [
+        "hhid",
+        "hvidx",         # número de orden de la persona en el hogar (= hc0 del niño)
+        "hv103",         # ¿durmió aquí anoche? (1 sí, 0 no)
     ],
     "rech23": [
         "hhid",
@@ -86,6 +92,7 @@ def unir_modulos():
     """Une las cinco tablas en una sola, con una fila por niño (todo el Perú)."""
     ninos = leer_tabla("rech6", COLUMNAS["rech6"])
     hogar = leer_tabla("rech0", COLUMNAS["rech0"])
+    miembros = leer_tabla("rech1", COLUMNAS["rech1"])
     vivienda = leer_tabla("rech23", COLUMNAS["rech23"])
     madre = leer_tabla("rec0111", COLUMNAS["rec0111"])
     lengua = leer_tabla("rec91", COLUMNAS["rec91"])
@@ -96,7 +103,10 @@ def unir_modulos():
     # Unión "left": conservamos a todos los niños aunque falte algún dato.
     # validate="many_to_one" comprueba que del lado derecho no haya llaves
     # repetidas (si las hubiera, se duplicarían niños y daría error).
-    df = ninos.merge(hogar, on="hhid", how="left", validate="many_to_one")
+    # En RECH1 el número de orden se llama hvidx; en RECH6, hc0.
+    miembros = miembros.rename(columns={"hvidx": "hc0"})
+    df = ninos.merge(miembros, on=["hhid", "hc0"], how="left", validate="one_to_one")
+    df = df.merge(hogar, on="hhid", how="left", validate="many_to_one")
     df = df.merge(vivienda, on="hhid", how="left", validate="many_to_one")
     df = df.merge(madre, on="caseid", how="left", validate="many_to_one")
     df = df.merge(lengua, on="caseid", how="left", validate="many_to_one")
@@ -104,14 +114,17 @@ def unir_modulos():
 
 
 def filtrar_puno(df):
-    """Se queda con los niños de Puno de 6 a 59 meses (población del estudio).
-
-    La anemia infantil se mide desde los 6 meses; por eso se excluyen
-    los menores de 6 meses.
+    """Se queda con la población del estudio, igual que el indicador oficial
+    del INEI (Metodología del Indicador de Anemia en Niñas y Niños de 6 a 59
+    Meses, INEI 2023, págs. 28-33):
+      - niños de Puno (hv024 = 21),
+      - de 6 a 59 meses (la anemia infantil se mide desde los 6 meses),
+      - que durmieron en la vivienda la noche anterior (hv103 = 1).
     """
     es_puno = df["hv024"] == CODIGO_PUNO
     edad_ok = df["hc1"].between(6, 59)  # incluye 6 y 59
-    return df[es_puno & edad_ok].reset_index(drop=True)
+    durmio_aqui = df["hv103"] == 1
+    return df[es_puno & edad_ok & durmio_aqui].reset_index(drop=True)
 
 
 def crear_base_puno(guardar=True):

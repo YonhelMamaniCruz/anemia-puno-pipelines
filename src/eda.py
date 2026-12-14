@@ -189,3 +189,65 @@ def grafico_vacios(df):
     fig.tight_layout()
     _guardar(fig, "05_datos_faltantes.png")
     return fig
+
+
+# --- Gráficos de la Etapa 6: ajuste antiguo vs nuevo ----------------------
+
+def grafico_ajustes(df):
+    """Cuánto se resta a la hemoglobina según la altitud, con cada método."""
+    # Importamos aquí para no crear una dependencia circular entre módulos.
+    import numpy as np
+    from src.objetivo import ajuste_antiguo, ajuste_nuevo
+
+    altitudes = np.arange(0, 5101, 10)
+    fig, eje = plt.subplots(figsize=(7, 4))
+    eje.plot(altitudes, ajuste_antiguo(altitudes), color=AZUL, linewidth=2)
+    eje.plot(altitudes, ajuste_nuevo(altitudes), color=NARANJA, linewidth=2)
+    # Etiquetas directas al final de cada línea (en lugar de leyenda).
+    eje.text(5120, ajuste_antiguo(np.array(5100)), "Antiguo (INEI 2019)",
+             color="#191919", va="center", fontsize=9)
+    eje.text(5120, ajuste_nuevo(np.array(5100)), "Nuevo (OMS 2024)",
+             color="#191919", va="center", fontsize=9)
+    # Franja donde vive la mayoría de niños de Puno (percentiles 10 a 90).
+    p10, p90 = df["altitud_m"].quantile([0.10, 0.90])
+    eje.axvspan(p10, p90, color="#e5e5e5", zorder=0)
+    eje.text((p10 + p90) / 2, 0.2, "mayoría de\nniños de Puno", ha="center",
+             fontsize=8, color=GRIS)
+    eje.set_xlim(0, 5100)
+    eje.set_title("Sobre unos 3200 m el ajuste nuevo resta menos hemoglobina", loc="left")
+    eje.set_xlabel("Altitud (m s. n. m.)")
+    eje.set_ylabel("Ajuste restado a la Hb (g/dl)")
+    fig.tight_layout()
+    _guardar(fig, "06_ajuste_antiguo_vs_nuevo.png")
+    return fig
+
+
+def grafico_metodos(df):
+    """Prevalencia de anemia por edad con el método antiguo y el nuevo."""
+    import numpy as np
+
+    tabla = df.groupby("grupo_edad", observed=True)[["anemia_antigua", "anemia_nueva"]].mean() * 100
+    x = np.arange(len(tabla))
+    ancho = 0.38
+
+    fig, eje = plt.subplots(figsize=(7, 4))
+    series = [("anemia_antigua", "Antiguo (INEI 2019)", AZUL, -ancho / 2),
+              ("anemia_nueva", "Nuevo (OMS 2024)", NARANJA, ancho / 2)]
+    for columna, nombre, color, desplazamiento in series:
+        barras = eje.bar(x + desplazamiento, tabla[columna], width=ancho - 0.02,
+                         color=color, label=nombre)
+        for barra, valor in zip(barras, tabla[columna]):
+            eje.text(barra.get_x() + barra.get_width() / 2, valor + 1.5, f"{valor:.0f}%",
+                     ha="center", fontsize=8, color="#191919")
+    eje.set_xticks(x, tabla.index.astype(str))
+    eje.set_ylim(0, 100)
+    eje.legend(frameon=False, loc="upper right")
+    total_a = df["anemia_antigua"].mean() * 100
+    total_n = df["anemia_nueva"].mean() * 100
+    eje.set_title(f"Con el ajuste nuevo la anemia en Puno baja de {total_a:.0f}% a {total_n:.0f}%",
+                  loc="left")
+    eje.set_xlabel("Edad del niño (meses)")
+    eje.set_ylabel("Niños con anemia (%)")
+    fig.tight_layout()
+    _guardar(fig, "07_anemia_antiguo_vs_nuevo.png")
+    return fig

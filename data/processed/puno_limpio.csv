@@ -10,7 +10,6 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       133608101,4,1336,0.522891,12.6,9.5,2,14.0,hombre,2.0,-1.5,33.0,superior,castellano,3823.0,urbano,4.0,1.0,4_rico,red_publica,red_publica,si,acabado,limpio
       133608401,5,1336,0.522891,14.1,11.0,4,18.0,mujer,3.0,-0.03,37.0,superior,castellano,3823.0,urbano,5.0,1.0,5_mas_rico,red_publica,red_publica,si,acabado,limpio
       133611001,3,1336,0.522891,13.0,9.9,2,24.0,hombre,1.0,-0.99,25.0,secundaria,aimara,3823.0,urbano,3.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
-      133701801,6,1337,0.451683,12.3,9.1,2,33.0,mujer,,0.2,,superior,,3851.0,urbano,6.0,1.0,4_rico,red_publica,red_publica,si,acabado,limpio
       133702901,3,1337,0.451683,13.7,10.5,3,42.0,mujer,1.0,-0.18,33.0,superior,quechua,3851.0,urbano,3.0,1.0,4_rico,red_publica,red_publica,si,acabado,limpio
       133703101,3,1337,0.451683,13.8,10.6,3,25.0,mujer,1.0,-0.42,20.0,superior,aimara,3851.0,urbano,3.0,1.0,4_rico,red_publica,red_publica,si,acabado,limpio
       133704201,3,1337,0.451683,13.5,10.3,3,39.0,mujer,1.0,-0.96,24.0,superior,aimara,3851.0,urbano,3.0,1.0,3_medio,red_publica,red_publica,si,acabado,limpio
@@ -39,7 +38,6 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       134200401,4,1342,0.407936,14.2,10.9,3,55.0,mujer,2.0,-2.39,30.0,secundaria,quechua,3901.0,urbano,5.0,2.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       134201301,5,1342,0.407936,11.8,8.5,2,10.0,hombre,3.0,-0.35,31.0,secundaria,quechua,3901.0,urbano,5.0,1.0,1_mas_pobre,red_publica,red_publica,si,acabado,limpio
       134203401,5,1342,0.407936,13.3,10.0,3,49.0,mujer,1.0,-1.33,34.0,superior,quechua,3901.0,urbano,5.0,1.0,3_medio,red_publica,red_publica,si,acabado,limpio
-      134208501,5,1342,0.407936,15.1,11.8,4,33.0,mujer,,0.11,,secundaria,,3901.0,urbano,5.0,2.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       134307101,4,1343,0.408304,13.5,10.3,3,27.0,hombre,2.0,-0.12,25.0,secundaria,castellano,3833.0,urbano,5.0,2.0,2_pobre,red_publica,sin_servicio,si,acabado,limpio
       134307701,3,1343,0.408304,13.7,10.5,3,22.0,mujer,1.0,-1.63,20.0,secundaria,quechua,3833.0,urbano,3.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,limpio
       134313201,3,1343,0.408304,12.4,9.2,2,6.0,hombre,1.0,-1.28,18.0,secundaria,castellano,3833.0,urbano,3.0,1.0,2_pobre,red_publica,sin_servicio,si,acabado,limpio
@@ -50,7 +48,6 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       134416801,4,1344,0.72476,12.8,9.6,2,23.0,mujer,5.0,-1.05,38.0,superior,castellano,3832.0,urbano,4.0,1.0,4_rico,red_publica,red_publica,si,acabado,limpio
       134420301,2,1344,0.72476,14.2,11.0,4,13.0,hombre,1.0,-0.25,23.0,superior,castellano,3832.0,urbano,2.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       134422101,2,1344,0.72476,13.6,10.4,3,9.0,mujer,1.0,-0.6,36.0,superior,quechua,3832.0,urbano,2.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
-      134501201,4,1345,0.50864,13.1,9.9,2,31.0,mujer,,-1.19,,secundaria,,3832.0,urbano,4.0,2.0,2_pobre,otra,red_publica,si,acabado,limpio
       134501801,6,1345,0.50864,14.0,10.8,3,30.0,mujer,2.0,1.29,35.0,superior,quechua,3832.0,urbano,6.0,2.0,4_rico,otra,red_publica,si,acabado,limpio
       134503801,3,1345,0.50864,15.6,12.4,4,36.0,hombre,,1.54,,secundaria,,3832.0,urbano,3.0,1.0,3_medio,otra,red_publica,si,acabado,limpio
       134504001,3,1345,0.50864,13.4,10.2,3,29.0,mujer,1.0,-0.8,20.0,secundaria,castellano,3832.0,urbano,5.0,2.0,2_pobre,red_publica,red_publica,si,acabado,limpio
@@ -131,7 +128,6 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       135705901,3,1357,0.370501,13.3,10.1,3,44.0,mujer,1.0,-1.03,27.0,secundaria,aimara,3828.0,urbano,3.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,limpio
       135801001,4,1358,0.514389,13.1,9.9,2,18.0,hombre,2.0,-1.25,32.0,superior,aimara,3854.0,urbano,4.0,1.0,2_pobre,otra,letrina_o_pozo,si,acabado,limpio
       135807301,3,1358,0.514389,13.5,10.3,3,38.0,mujer,2.0,-2.36,28.0,secundaria,castellano,3854.0,urbano,3.0,1.0,2_pobre,red_publica,sin_servicio,si,acabado,limpio
-      135807801,6,1358,0.514389,14.8,11.6,4,31.0,mujer,,-0.67,,secundaria,,3854.0,urbano,6.0,1.0,2_pobre,red_publica,sin_servicio,si,tierra,limpio
       135808301,3,1358,0.514389,15.2,12.0,4,36.0,mujer,1.0,-0.5,26.0,superior,aimara,3854.0,urbano,3.0,1.0,2_pobre,otra,letrina_o_pozo,si,acabado,limpio
       135808901,4,1358,0.514389,13.8,10.6,3,28.0,hombre,2.0,-0.73,26.0,secundaria,castellano,3854.0,urbano,4.0,1.0,2_pobre,red_publica,letrina_o_pozo,si,acabado,limpio
       135901101,3,1359,0.290051,13.1,9.9,2,27.0,mujer,1.0,0.89,28.0,secundaria,castellano,3840.0,urbano,3.0,1.0,2_pobre,otra,red_publica,si,acabado,limpio
@@ -143,12 +139,10 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       135907301,3,1359,0.290051,14.3,11.1,4,54.0,hombre,2.0,-1.13,35.0,secundaria,castellano,3840.0,urbano,3.0,1.0,2_pobre,otra,red_publica,si,acabado,limpio
       136001801,4,1360,0.332894,10.8,10.8,3,49.0,mujer,2.0,-2.04,24.0,secundaria,quechua,548.0,rural,4.0,2.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       136002001,3,1360,0.332894,13.2,13.2,4,47.0,mujer,1.0,0.58,22.0,secundaria,castellano,548.0,rural,3.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
-      136007901,5,1360,0.332894,10.3,10.3,3,21.0,hombre,,-0.05,,sin_educacion_o_primaria,,548.0,rural,5.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       136008201,4,1360,0.332894,11.4,11.4,4,50.0,hombre,2.0,-0.49,29.0,secundaria,castellano,548.0,rural,4.0,1.0,2_pobre,otra,red_publica,si,acabado,limpio
       136011101,4,1360,0.332894,11.3,11.3,4,49.0,mujer,2.0,-1.55,23.0,sin_educacion_o_primaria,quechua,548.0,rural,5.0,3.0,1_mas_pobre,red_publica,sin_servicio,si,acabado,limpio
       136011101,5,1360,0.332894,12.0,12.0,4,38.0,hombre,3.0,-1.7,23.0,sin_educacion_o_primaria,quechua,548.0,rural,5.0,3.0,1_mas_pobre,red_publica,sin_servicio,si,acabado,limpio
       136011701,3,1360,0.332894,10.0,10.0,3,8.0,mujer,2.0,,27.0,secundaria,castellano,548.0,rural,4.0,1.0,2_pobre,otra,letrina_o_pozo,si,acabado,solido
-      136105101,4,1361,0.309509,14.5,10.7,3,48.0,hombre,,-2.86,,secundaria,,4158.0,rural,4.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,si,tierra,solido
       136105201,3,1361,0.309509,15.6,11.8,4,29.0,hombre,1.0,-1.11,21.0,secundaria,quechua,4158.0,rural,3.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,limpio
       136105901,3,1361,0.309509,15.4,11.6,4,17.0,mujer,1.0,-2.75,19.0,secundaria,quechua,4158.0,rural,3.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,solido
       136106001,2,1361,0.309509,14.5,10.7,3,7.0,mujer,1.0,-2.01,20.0,superior,quechua,4158.0,rural,3.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,solido
@@ -170,10 +164,8 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       136505201,4,1365,0.478992,14.1,10.8,3,53.0,hombre,2.0,-1.97,41.0,sin_educacion_o_primaria,quechua,3885.0,rural,4.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,si,tierra,solido
       136505401,3,1365,0.478992,13.0,9.7,2,20.0,hombre,1.0,-0.78,19.0,secundaria,castellano,3885.0,rural,3.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,limpio
       136505801,3,1365,0.478992,13.7,10.4,3,27.0,mujer,3.0,-2.14,39.0,secundaria,quechua,3885.0,rural,3.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,solido
-      136505901,4,1365,0.478992,14.0,10.7,3,45.0,mujer,,-1.26,,secundaria,,3885.0,rural,4.0,1.0,2_pobre,red_publica,letrina_o_pozo,si,tierra,limpio
       136601001,4,1366,0.258846,12.0,8.7,2,10.0,hombre,2.0,-1.3,27.0,secundaria,quechua,3929.0,rural,4.0,1.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
       136604101,5,1366,0.258846,14.3,11.0,4,33.0,mujer,1.0,-0.57,29.0,sin_educacion_o_primaria,quechua,3929.0,rural,5.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,acabado,solido
-      136606301,5,1366,0.258846,14.2,10.9,3,21.0,mujer,,-1.12,,superior,,3929.0,rural,5.0,1.0,2_pobre,otra,letrina_o_pozo,si,tierra,limpio
       136700301,6,1367,0.400404,15.6,12.3,4,43.0,hombre,4.0,-0.93,44.0,secundaria,quechua,3913.0,rural,6.0,1.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
       136800301,2,1368,0.518483,14.3,11.1,4,30.0,hombre,1.0,-0.52,22.0,secundaria,quechua,3877.0,rural,3.0,2.0,1_mas_pobre,otra,sin_servicio,si,tierra,solido
       136800301,3,1368,0.518483,12.4,9.2,2,9.0,mujer,2.0,-0.79,22.0,secundaria,quechua,3877.0,rural,3.0,2.0,1_mas_pobre,otra,sin_servicio,si,tierra,solido
@@ -181,16 +173,13 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       136801001,4,1368,0.518483,11.9,8.7,2,18.0,hombre,2.0,-0.56,24.0,secundaria,quechua,3877.0,rural,4.0,2.0,1_mas_pobre,otra,sin_servicio,si,tierra,solido
       136801101,3,1368,0.518483,14.0,10.8,3,45.0,hombre,1.0,-0.97,19.0,secundaria,quechua,3877.0,rural,4.0,2.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,solido
       136801101,4,1368,0.518483,13.6,10.4,3,25.0,hombre,2.0,-1.63,19.0,secundaria,quechua,3877.0,rural,4.0,2.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,solido
-      136805101,4,1368,0.518483,15.0,11.8,4,21.0,mujer,,-2.24,,secundaria,,3877.0,rural,4.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       136807001,3,1368,0.518483,14.2,11.0,4,27.0,hombre,1.0,0.06,22.0,superior,castellano,3877.0,rural,3.0,1.0,1_mas_pobre,otra,sin_servicio,si,tierra,solido
       136807401,3,1368,0.518483,13.8,10.6,3,39.0,mujer,1.0,-1.4,26.0,secundaria,quechua,3877.0,rural,3.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       136903701,6,1369,0.367532,14.0,10.5,3,50.0,hombre,8.0,-0.83,44.0,sin_educacion_o_primaria,quechua,4011.0,rural,6.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       136903801,3,1369,0.367532,14.3,10.8,3,44.0,hombre,1.0,-1.19,38.0,sin_educacion_o_primaria,quechua,4011.0,rural,3.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,no,tierra,solido
       136904701,4,1369,0.367532,14.0,10.5,3,27.0,mujer,2.0,-0.86,33.0,secundaria,quechua,4011.0,rural,5.0,2.0,1_mas_pobre,otra,letrina_o_pozo,no,acabado,solido
-      136905001,4,1369,0.367532,12.4,8.9,2,43.0,mujer,,-1.19,,secundaria,,4011.0,rural,4.0,1.0,1_mas_pobre,otra,sin_servicio,no,tierra,solido
       136905201,3,1369,0.367532,13.2,9.7,2,53.0,mujer,4.0,-2.18,40.0,sin_educacion_o_primaria,quechua,4011.0,rural,7.0,2.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
       136905201,4,1369,0.367532,13.6,10.1,3,37.0,mujer,5.0,-3.31,40.0,sin_educacion_o_primaria,quechua,4011.0,rural,7.0,2.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
-      136905601,4,1369,0.367532,14.3,10.8,3,20.0,mujer,,-1.14,,secundaria,,4011.0,rural,5.0,1.0,1_mas_pobre,otra,sin_servicio,no,tierra,limpio
       137000201,3,1370,0.383909,14.5,11.3,4,46.0,mujer,1.0,-1.44,21.0,secundaria,castellano,3841.0,rural,3.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,limpio
       137001501,3,1370,0.383909,14.3,11.1,4,31.0,hombre,1.0,-1.54,26.0,secundaria,castellano,3841.0,rural,3.0,1.0,2_pobre,red_publica,red_publica,si,tierra,limpio
       137003301,3,1370,0.383909,14.2,11.0,4,23.0,hombre,1.0,-1.1,23.0,secundaria,castellano,3841.0,rural,3.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,limpio
@@ -224,12 +213,9 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       137408901,6,1374,0.478707,14.3,11.2,4,38.0,mujer,4.0,-0.48,39.0,sin_educacion_o_primaria,quechua,3820.0,rural,6.0,2.0,2_pobre,otra,letrina_o_pozo,no,acabado,limpio
       137411401,4,1374,0.478707,14.3,11.2,4,23.0,hombre,2.0,-1.62,32.0,secundaria,quechua,3820.0,rural,4.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       137508801,4,1375,0.491155,12.7,9.3,2,13.0,hombre,3.0,-0.64,26.0,secundaria,aimara,3957.0,rural,6.0,2.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,solido
-      137508801,6,1375,0.491155,13.6,10.2,3,57.0,mujer,2.0,-1.23,26.0,secundaria,aimara,3957.0,rural,6.0,2.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,solido
       137600801,2,1376,0.513308,13.4,10.1,3,17.0,mujer,1.0,-1.13,19.0,secundaria,aimara,3909.0,rural,2.0,1.0,1_mas_pobre,otra,sin_servicio,si,acabado,solido
       137701601,4,1377,0.499341,13.1,10.0,3,39.0,mujer,2.0,0.01,28.0,sin_educacion_o_primaria,aimara,3824.0,rural,4.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,acabado,solido
       138002101,3,1380,0.176768,14.7,10.9,3,30.0,hombre,1.0,-1.91,14.0,secundaria,aimara,4165.0,rural,3.0,1.0,1_mas_pobre,red_publica,sin_servicio,si,tierra,solido
-      138002401,5,1380,0.176768,12.9,9.1,2,15.0,hombre,,-1.86,,sin_educacion_o_primaria,,4165.0,rural,5.0,1.0,1_mas_pobre,red_publica,sin_servicio,si,tierra,solido
-      138002701,4,1380,0.176768,15.8,12.0,4,22.0,mujer,,-2.15,,secundaria,,4165.0,rural,4.0,1.0,1_mas_pobre,red_publica,sin_servicio,si,tierra,limpio
       138104301,2,1381,0.349951,14.7,11.5,4,56.0,mujer,4.0,-0.31,40.0,secundaria,aimara,3850.0,rural,5.0,1.0,3_medio,red_publica,letrina_o_pozo,si,acabado,limpio
       138104401,3,1381,0.349951,12.2,9.0,2,52.0,hombre,4.0,-2.07,45.0,secundaria,aimara,3850.0,rural,3.0,1.0,2_pobre,red_publica,letrina_o_pozo,si,acabado,solido
       138104701,2,1381,0.349951,14.0,10.8,3,52.0,mujer,1.0,-1.59,25.0,secundaria,aimara,3850.0,rural,2.0,1.0,1_mas_pobre,otra,sin_servicio,no,tierra,solido
@@ -306,12 +292,10 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       296902201,3,2969,0.295636,14.8,9.3,2,16.0,hombre,1.0,0.25,22.0,secundaria,quechua,5012.0,urbano,4.0,2.0,1_mas_pobre,otra,sin_servicio,si,acabado,limpio
       296903901,3,2969,0.295636,17.4,11.9,4,40.0,hombre,1.0,-0.33,33.0,superior,quechua,5012.0,urbano,3.0,1.0,2_pobre,otra,sin_servicio,si,acabado,limpio
       296904201,3,2969,0.295636,16.3,10.8,3,9.0,mujer,1.0,-1.91,18.0,superior,castellano,5012.0,urbano,3.0,1.0,3_medio,otra,red_publica,si,acabado,limpio
-      296904701,3,2969,0.295636,13.9,8.4,2,59.0,hombre,,-0.87,,secundaria,,5012.0,urbano,3.0,1.0,2_pobre,otra,sin_servicio,si,acabado,limpio
       296905001,4,2969,0.295636,15.4,9.9,2,13.0,mujer,2.0,-1.82,37.0,superior,castellano,5012.0,urbano,4.0,1.0,2_pobre,otra,sin_servicio,si,acabado,limpio
       296905401,3,2969,0.295636,14.2,8.7,2,14.0,hombre,5.0,-3.07,36.0,sin_educacion_o_primaria,aimara,5012.0,urbano,3.0,1.0,2_pobre,otra,sin_servicio,si,acabado,limpio
       297003101,5,2970,0.547697,13.0,9.7,2,13.0,hombre,3.0,-3.0,31.0,secundaria,quechua,3886.0,urbano,7.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       297005001,3,2970,0.547697,13.2,9.9,2,26.0,mujer,1.0,-1.07,23.0,superior,quechua,3886.0,urbano,3.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
-      297006101,4,2970,0.547697,14.4,11.1,4,37.0,hombre,,-0.26,,superior,,3886.0,urbano,5.0,1.0,4_rico,red_publica,red_publica,si,acabado,limpio
       297006501,2,2970,0.547697,12.5,9.2,2,44.0,hombre,1.0,-0.86,25.0,sin_educacion_o_primaria,quechua,3886.0,urbano,2.0,1.0,2_pobre,otra,sin_servicio,si,acabado,limpio
       297006601,4,2970,0.547697,13.6,10.3,3,31.0,mujer,2.0,-1.92,27.0,secundaria,quechua,3886.0,urbano,5.0,1.0,2_pobre,red_publica,letrina_o_pozo,si,tierra,limpio
       297100901,2,2971,0.359289,14.7,11.3,4,49.0,hombre,1.0,-0.52,21.0,secundaria,quechua,3976.0,urbano,2.0,1.0,1_mas_pobre,red_publica,red_publica,si,tierra,limpio
@@ -432,7 +416,6 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       299103801,6,2991,0.187532,14.1,11.0,4,11.0,hombre,4.0,-1.22,32.0,sin_educacion_o_primaria,quechua,3790.0,rural,6.0,1.0,1_mas_pobre,red_publica,red_publica,si,acabado,solido
       299201201,3,2992,0.263486,11.4,11.1,4,37.0,mujer,4.0,-0.92,39.0,sin_educacion_o_primaria,aimara,1233.0,rural,4.0,1.0,1_mas_pobre,red_publica,sin_servicio,si,tierra,solido
       299202601,3,2992,0.263486,11.0,10.7,3,10.0,mujer,3.0,-0.06,42.0,secundaria,castellano,1233.0,rural,3.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,si,acabado,solido
-      299302701,4,2993,0.166015,11.6,11.3,4,43.0,hombre,,-0.29,,secundaria,,1175.0,rural,5.0,2.0,2_pobre,red_publica,sin_servicio,si,acabado,limpio
       299303101,3,2993,0.166015,11.4,11.1,4,52.0,hombre,2.0,-1.71,25.0,secundaria,aimara,1175.0,rural,4.0,2.0,1_mas_pobre,red_publica,sin_servicio,si,acabado,limpio
       299303401,7,2993,0.166015,11.5,11.2,4,13.0,mujer,3.0,0.74,26.0,superior,castellano,1175.0,rural,8.0,1.0,1_mas_pobre,red_publica,sin_servicio,si,acabado,solido
       299305901,5,2993,0.166015,12.5,12.2,4,24.0,hombre,1.0,-1.08,25.0,superior,quechua,1175.0,rural,5.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
@@ -462,7 +445,6 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       299801301,3,2998,0.160945,14.9,11.8,4,43.0,mujer,2.0,-0.96,22.0,secundaria,castellano,3824.0,rural,3.0,2.0,2_pobre,red_publica,letrina_o_pozo,si,acabado,limpio
       299900201,2,2999,0.286491,13.5,9.5,2,16.0,hombre,1.0,-0.42,23.0,secundaria,quechua,4282.0,rural,2.0,1.0,1_mas_pobre,red_publica,red_publica,no,acabado,limpio
       299900401,4,2999,0.286491,14.7,10.7,3,39.0,mujer,3.0,-0.81,30.0,secundaria,quechua,4282.0,rural,5.0,1.0,1_mas_pobre,red_publica,red_publica,si,acabado,limpio
-      299900501,3,2999,0.286491,14.2,10.2,3,9.0,hombre,,-4.19,,secundaria,,4282.0,rural,3.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       299903201,3,2999,0.286491,15.3,11.3,4,55.0,mujer,1.0,-1.62,20.0,secundaria,quechua,4282.0,rural,3.0,1.0,2_pobre,red_publica,red_publica,si,acabado,limpio
       299904801,3,2999,0.286491,13.7,9.7,2,54.0,hombre,1.0,-2.04,23.0,secundaria,quechua,4282.0,rural,3.0,1.0,3_medio,red_publica,red_publica,si,acabado,limpio
       299906701,3,2999,0.286491,15.5,11.5,4,46.0,hombre,1.0,-1.62,23.0,superior,quechua,4282.0,rural,4.0,2.0,2_pobre,red_publica,red_publica,si,acabado,limpio
@@ -475,12 +457,10 @@ hhid,nino_linea,conglomerado,peso_muestral,hb_medida,hb_ajustada_inei,anemia_niv
       300104201,3,3001,0.46164,14.2,11.1,4,59.0,hombre,4.0,-1.12,37.0,sin_educacion_o_primaria,quechua,3823.0,rural,5.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,acabado,solido
       300109901,3,3001,0.46164,14.7,11.6,4,52.0,mujer,1.0,-0.64,26.0,secundaria,quechua,3823.0,rural,5.0,3.0,1_mas_pobre,otra,sin_servicio,no,tierra,solido
       300109901,4,3001,0.46164,12.6,9.5,2,21.0,hombre,2.0,-1.58,26.0,secundaria,quechua,3823.0,rural,5.0,3.0,1_mas_pobre,otra,sin_servicio,no,tierra,solido
-      300203001,4,3002,0.330356,13.7,10.6,3,50.0,hombre,,0.55,,sin_educacion_o_primaria,,3820.0,rural,4.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       300203301,5,3002,0.330356,13.5,10.4,3,19.0,mujer,1.0,-1.03,18.0,secundaria,castellano,3820.0,rural,8.0,2.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       300204001,3,3002,0.330356,14.3,11.2,4,55.0,mujer,1.0,-0.99,25.0,sin_educacion_o_primaria,aimara,3820.0,rural,3.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       300204501,4,3002,0.330356,13.9,10.8,3,57.0,mujer,2.0,-2.06,28.0,sin_educacion_o_primaria,quechua,3820.0,rural,5.0,2.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
       300204501,5,3002,0.330356,12.6,9.5,2,36.0,hombre,3.0,-2.16,28.0,sin_educacion_o_primaria,quechua,3820.0,rural,5.0,2.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
-      300204601,3,3002,0.330356,13.1,10.0,3,36.0,hombre,,-1.25,,sin_educacion_o_primaria,,3820.0,rural,3.0,1.0,1_mas_pobre,otra,letrina_o_pozo,no,tierra,solido
       300204901,3,3002,0.330356,12.7,9.6,2,28.0,hombre,1.0,-0.87,22.0,secundaria,quechua,3820.0,rural,3.0,1.0,1_mas_pobre,otra,letrina_o_pozo,si,tierra,solido
       300300301,5,3003,0.499341,13.7,10.5,3,28.0,hombre,2.0,-2.98,33.0,secundaria,quechua,3860.0,rural,5.0,2.0,1_mas_pobre,red_publica,letrina_o_pozo,no,acabado,solido
       300308001,2,3003,0.499341,13.3,10.1,3,30.0,mujer,,-1.64,,,,3860.0,rural,2.0,1.0,1_mas_pobre,red_publica,letrina_o_pozo,no,tierra,solido
