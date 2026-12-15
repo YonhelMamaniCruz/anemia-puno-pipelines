@@ -8,7 +8,7 @@
 
 | Entregable | Enlace |
 |---|---|
-| Video explicativo (YouTube) | *pendiente: se agregará al publicarlo* |
+| Video explicativo (YouTube) | [https://youtu.be/30YkpebjVaI](https://youtu.be/30YkpebjVaI) |
 | Informe del proyecto (PDF) | [entregables/Informe_Anemia_Puno_Pipelines.pdf](entregables/Informe_Anemia_Puno_Pipelines.pdf) |
 | Ficha de entrega de una página (PDF) | [entregables/Ficha_Entrega_Yonhel_Mamani.pdf](entregables/Ficha_Entrega_Yonhel_Mamani.pdf) |
 | Diapositivas del video (PDF / PPTX) | [PDF](entregables/DiapositivasPipelines.pdf) · [PPTX](entregables/Presentacion_Anemia_Puno.pptx) |
