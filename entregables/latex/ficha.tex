@@ -1,71 +1,102 @@
-\documentclass[11pt,a4paper]{article}
+% Ficha de entrega de una página: datos, tema, enlaces y resumen del proyecto.
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{xcolor}
+\usepackage[margin=2cm,bottom=2.2cm]{geometry}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-\definecolor{carmesi}{HTML}{9B1B30}
-\definecolor{gris}{HTML}{5F6B76}
-\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.6em}
-\hyphenpenalty=10000
+\setlength{\parskip}{0.5em}
 
-% ------------------------------------------------------------------
-% Enlace del video en YouTube
-\newcommand{\enlacevideo}{\url{https://youtu.be/30YkpebjVaI}}
-% ------------------------------------------------------------------
-\newcommand{\enlacerepo}{\url{https://github.com/YonhelMamaniCruz/anemia-puno-pipelines}}
+% Pie de página con la fuente de datos (sin paquetes extra)
+\makeatletter
+\def\@oddfoot{\parbox{\textwidth}{\rule{\textwidth}{0.4pt}\\[0.2em]
+  \footnotesize Fuente de datos: INEI, Encuesta Demográfica y de Salud Familiar (ENDES) 2019.\hfill
+  Puno, diciembre de 2026.}}
+\def\@oddhead{}
+\makeatother
+
+% Título de sección
+\newcommand{\seccion}[1]{\vspace{0.3em}\textbf{#1}\par}
 
 \begin{document}
 
 \begin{center}
-{\Large\bfseries\color{carmesi} Exposición de curso\par}
-\vspace{0.15cm}
-{\large Ciencia de Datos $\cdot$ 2026-II\par}
+{\large\bfseries UNIVERSIDAD NACIONAL DEL ALTIPLANO\par}
+\vspace{0.2em}
+{\small Escuela Profesional de Ingeniería Estadística e Informática\par}
+\vspace{0.6em}
+{\small\bfseries Ficha de entrega: exposición del curso Ciencia de Datos I\par}
 \end{center}
 
-\vspace{0.4cm}
-{\color{carmesi}\rule{\linewidth}{0.8pt}}
+\rule{\linewidth}{0.6pt}\par
 
-\section*{Datos del estudiante}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabular}{>{\bfseries}p{3.6cm} p{11.5cm}}
-Nombre: & Yonhel Mamani Cruz \\
-Código: & 230327 \\
+\begin{tabular}[t]{@{}>{\bfseries}l l}
+Estudiante: & Yonhel Mamani Cruz \\
+Curso:      & Ciencia de Datos I \\
+Docente:    & Ing. Fred Torres Cruz \\
+Tema:       & Preprocesamiento con pipelines \\
+\end{tabular}\hfill
+\begin{tabular}[t]{>{\bfseries}l l@{}}
+Código:   & 230327 \\
+Semestre: & VIII \\
 \end{tabular}
 
-\section*{Tema asignado}
-\begin{tabular}{>{\bfseries}p{3.6cm} p{11.5cm}}
-Tema: & Preprocesamiento con pipelines \\
-Ejemplo original: & Predicción de la anemia en niños de 6 a 59 meses en Puno, con datos de la ENDES 2019 (INEI),
-                    comparando el ajuste de hemoglobina por altitud antiguo (INEI 2019) y nuevo (OMS 2024) \\
-Herramientas: & Python, scikit-learn y Positron \\
+\seccion{Enlaces}
+\begin{tabular}[t]{@{}>{\bfseries}l l}
+Video (YouTube, público):       & \url{https://youtu.be/30YkpebjVaI} \\
+Repositorio (GitHub, público):  & \url{https://github.com/YonhelMamaniCruz/anemia-puno-pipelines} \\
 \end{tabular}
 
-\section*{Enlaces}
-\begin{tabular}{>{\bfseries}p{3.6cm} p{11.5cm}}
-Video (YouTube): & \enlacevideo \\
-Repositorio (GitHub): & \enlacerepo \\
+\seccion{Ejemplo aplicado}
+\textbf{Pregunta:} ¿qué características del niño, de la madre y del hogar permiten predecir la anemia en niños
+de 6 a 59 meses en Puno? \textbf{Datos reales:} ENDES 2019 del INEI (módulos 64, 65, 66 y 74), 507 niños de Puno.
+\textbf{Método:} \texttt{Pipeline} de scikit-learn con un transformador propio (piso altitudinal y grupo de edad),
+\texttt{ColumnTransformer} (imputación, estandarización y codificación \emph{one-hot}) y modelos de regresión
+logística y bosque aleatorio, evaluados con validación cruzada estratificada repetida ($5 \times 10$), en Python
+con Positron.
+
+\seccion{Comparaciones y resultados principales}
+\begin{itemize}\setlength{\itemsep}{0.1em}\setlength{\topsep}{0pt}
+  \item \textbf{Fuga de datos:} calcular el \% de anemia de la comunidad con todos los niños antes de dividir
+        infla la ROC-AUC de 0.66 a 0.81; dentro del pipeline vuelve a su valor real.
+  \item \textbf{Ajuste de hemoglobina por altitud:} la anemia es 58\,\% con el ajuste antiguo (INEI 2019,
+        reproduce la cifra oficial) y 35\,\% con el nuevo (OMS 2024).
+  \item \textbf{Modelo:} el bosque aleatorio alcanza una ROC-AUC de 0.68 (azar: 0.50). La edad del niño es la
+        variable que más pesa (mayor riesgo de 6 a 23 meses).
+  \item \textbf{Variantes del pipeline:} media o mediana, con o sin escalado y con o sin variables nuevas dan
+        resultados casi iguales (ROC-AUC de 0.65 a 0.66).
+\end{itemize}
+
+\seccion{Estructura del repositorio}
+\begin{tabular}{@{}>{\ttfamily}p{5.2cm} p{11.3cm}@{}}
+\toprule
+\normalfont\bfseries Carpeta / archivo & \textbf{Contenido} \\
+\midrule
+README.md                   & Explicación del proyecto, resultados, fuentes e instrucciones (empezar aquí). \\
+notebooks/anemia\_puno.ipynb & Análisis completo, ejecutado de principio a fin. \\
+src/                        & Código por etapa: carga, unión, limpieza, EDA, objetivo, pipeline, modelado y evaluación. \\
+data/raw/, data/processed/  & Microdatos originales del INEI (.zip) y bases procesadas de Puno (.csv). \\
+reports/                    & 14 gráficos (\texttt{figures/}) y tablas de resultados (.csv). \\
+entregables/                & Informe, ficha de entrega, diapositivas del video y su código \LaTeX. \\
+\bottomrule
 \end{tabular}
 
-\section*{Resumen}
-Se explica el preprocesamiento con pipelines (imputación, estandarización, codificación \emph{one-hot},
-\texttt{ColumnTransformer} y prevención de la fuga de información) y se aplica a 507 niños de Puno. El pipeline incluye
-un transformador propio que crea el piso altitudinal y el grupo de edad. Se compara el preprocesamiento fuera y dentro
-de la validación cruzada, varias variantes del pipeline y dos definiciones de anemia: con el ajuste antiguo la
-prevalencia es 58\,\% y con el nuevo, 35\,\%. El repositorio incluye los datos, el código, el notebook, las
-instrucciones de reproducción y 10 \emph{commits}, uno por etapa del proceso de ciencia de datos.
+\seccion{Cómo reproducir}
+1) Clonar el repositorio con \texttt{git clone}. 2) Crear el entorno con \texttt{python -m venv .venv}, activarlo
+e instalar con \texttt{pip install -r requirements.txt}. 3) Abrir la carpeta en Positron y ejecutar \emph{Run All}
+en \texttt{notebooks/anemia\_puno.ipynb} (unos 3 minutos; los resultados son reproducibles con semillas fijas).
 
-\vfill
-{\color{carmesi}\rule{\linewidth}{0.8pt}}
-{\small\color{gris} Fuente de datos: INEI, Encuesta Demográfica y de Salud Familiar (ENDES) 2019.\par}
+\seccion{Historial de trabajo: 14 commits}
+Un commit por etapa del proceso de ciencia de datos: (1) estructura, (2) carga de datos, (3) unión y filtro de
+Puno, (4) limpieza, (5) análisis exploratorio, (6) variable objetivo con ajuste por altitud, (7) pipeline,
+(8) modelado y comparaciones, (9) evaluación e interpretación y (10) documentación; y 4 commits finales de
+entregables (informe, ficha de entrega, diapositivas y enlace del video).
 
 \end{document}
