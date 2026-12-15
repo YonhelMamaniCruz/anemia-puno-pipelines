@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+% Paquetes
+% ---------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../../reports/figures/}}
+
+% ---------------------------------------------------------------
+% Textos en español (sin babel)
+% ---------------------------------------------------------------
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\appendixname}{Anexo}
+
+% Evitar cortes de palabras con reglas del inglés
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+\setstretch{1.12}
+
+\newcommand{\codigo}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Portada
+% ---------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Large Ciencia de datos aplicada\par}
+\vspace{0.4cm}
+{\large Semana 3 -- Preprocesamiento con pipelines\par}
+\vspace{2.2cm}
+{\LARGE\bfseries Predicción de la anemia infantil en Puno\par}
+\vspace{0.4cm}
+{\Large Preprocesamiento con pipelines de scikit-learn y\\[0.15cm]
+ajuste de la hemoglobina por altitud (INEI 2019 vs.\ OMS 2024)\par}
+\vspace{2.2cm}
+{\large Datos: Encuesta Demográfica y de Salud Familiar (ENDES) 2019, INEI\par}
+\vfill
+{\large\bfseries Yonhel Mamani Cruz\par}
+{\large Código 230327\par}
+\vspace{0.6cm}
+{\large Repositorio: \url{https://github.com/YonhelMamaniCruz/anemia-puno-pipelines}\par}
+\vspace{0.6cm}
+{\large Diciembre de 2026\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------
+% Resumen
+% ---------------------------------------------------------------
+\begin{abstract}
+\noindent
+La anemia afecta a la mayoría de los niños pequeños de Puno. Este trabajo pregunta qué características
+del niño, de la madre y del hogar permiten predecirla, usando 507 niños de 6 a 59 meses de la ENDES 2019,
+y lo hace con un énfasis metodológico: todo el preprocesamiento se encapsula en un \emph{Pipeline} de
+scikit-learn para evitar la fuga de datos. Como aporte original, la variable objetivo se construye con dos
+ajustes de la hemoglobina por altitud: el antiguo, usado por el INEI en 2019, y el nuevo de la OMS (2024).
+El ajuste antiguo, programado a partir del documento metodológico del INEI, reproduce el 100\,\% de los
+valores oficiales. Con él la prevalencia de anemia es de 58\,\%; con el ajuste nuevo baja a 35\,\%.
+El mejor modelo (bosque aleatorio) alcanza una ROC-AUC de 0.68 con el ajuste antiguo y de 0.62 con el
+nuevo, frente a 0.50 del azar: la predicción es modesta. La edad del niño es la variable más importante;
+también se asocian la altitud, la talla para la edad y la lengua materna aimara. Con el ajuste antiguo la
+anemia aumenta con la altitud, pero con el nuevo esa relación desaparece, lo que sugiere que parte de la
+``anemia de la puna'' era un efecto de la fórmula. Finalmente, se muestra que calcular fuera del pipeline
+un paso que usa la variable objetivo infla la ROC-AUC de 0.66 a 0.81.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------
+\section{Introducción}
+% ---------------------------------------------------------------
+La anemia en la primera infancia se asocia con retrasos en el desarrollo motor y cognitivo que pueden ser
+irreversibles. En el Perú, Puno es uno de los departamentos más afectados: según la ENDES 2019, el 69.9\,\%
+de los niños de 6 a 35 meses tenía anemia. Además, la mayor parte de su población vive por encima de los
+3800\,m, lo que complica la medición: en la altura el cuerpo produce más hemoglobina y es necesario
+\emph{ajustar} el valor medido antes de compararlo con el punto de corte que define la anemia.
+
+\paragraph{Pregunta de investigación.}
+¿Qué características del niño, la madre y el hogar permiten predecir la anemia en niños de 6 a 59 meses en
+el departamento de Puno?
+
+\paragraph{Objetivos.}
+\begin{enumerate}
+  \item Integrar y limpiar los módulos de la ENDES 2019 necesarios para estudiar a los niños de Puno.
+  \item Construir la variable objetivo con el ajuste por altitud antiguo (INEI 2019) y con el nuevo
+        (OMS 2024), verificando ambos contra fuentes oficiales, y comparar la prevalencia resultante.
+  \item Diseñar un \emph{Pipeline} de preprocesamiento con scikit-learn, incluido un transformador propio,
+        y demostrar con datos reales por qué previene la fuga de datos.
+  \item Comparar modelos y variantes del pipeline con validación cruzada, e interpretar los resultados en
+        relación con la realidad de Puno.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{Datos}
+% ---------------------------------------------------------------
+Se usó la Encuesta Demográfica y de Salud Familiar (ENDES) 2019 del Instituto Nacional de Estadística e
+Informática (INEI), descargada de su portal de microdatos en formato SPSS (\codigo{.sav}). La Tabla~\ref{tab:modulos}
+resume los módulos utilizados.
+
+\begin{table}[H]
+\centering
+\caption{Módulos de la ENDES 2019 utilizados.}
+\label{tab:modulos}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Módulo & Archivo & Variables principales \\
+\midrule
+74 Peso y talla -- Anemia & RECH6 & Hemoglobina (\codigo{hc53}), edad en meses (\codigo{hc1}), línea de la madre (\codigo{hc60}), talla para la edad (\codigo{hc70}) \\
+64 Características del hogar & RECH0 & Región (\codigo{hv024}), área (\codigo{hv025}), altitud (\codigo{hv040}), peso muestral (\codigo{hv005}) \\
+64 Características del hogar & RECH1 & ¿Durmió en la vivienda anoche? (\codigo{hv103}) \\
+65 Características de la vivienda & RECH23 & Agua, desagüe, piso, combustible, electricidad, índice de riqueza (\codigo{hv270}) \\
+66 Datos básicos de la mujer & REC0111, REC91 & Edad (\codigo{v012}) y educación (\codigo{v106}) de la madre; lengua materna (\codigo{s119}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Unión de las tablas.}
+El identificador del hogar (\codigo{hhid}) une al niño con su hogar y su vivienda; \codigo{hhid} más el número
+de orden del niño (\codigo{hc0} = \codigo{hvidx}) lo une con RECH1. Para unirlo con su madre se construye el
+identificador de la mujer, \codigo{caseid}, como el \codigo{hhid} seguido del número de línea de la madre
+(\codigo{hc60}) escrito en tres caracteres alineados a la derecha. Todas las uniones se validaron para que
+ningún niño quede duplicado.
+
+\paragraph{Población de estudio.}
+Siguiendo la metodología oficial del indicador de anemia del INEI \cite{inei2023}, se incluyó a los niños de
+Puno (\codigo{hv024} = 21) de 6 a 59 meses que durmieron en la vivienda la noche anterior (\codigo{hv103} = 1)
+y cuya hemoglobina fue medida (\codigo{hc55} = 0). El resultado es una base de \textbf{507 niños}.
+
+\paragraph{Limpieza.}
+Los códigos especiales del INEI (por ejemplo, 8 = ``no sabe'' en educación o 9996--9998 = ``fuera de rango''
+en talla para la edad) se convirtieron en valores faltantes; la hemoglobina se dividió entre 10 y la talla para
+la edad entre 100, porque el INEI las guarda sin decimales; y los códigos se tradujeron a categorías legibles,
+agrupando las que tenían muy pocos casos (por ejemplo, el combustible en ``limpio'' frente a ``sólido'').
+Los valores faltantes \emph{no} se imputaron en esta etapa: como máximo faltaba el 3\,\% de una variable, y su
+imputación se dejó al pipeline para evitar fuga de datos.
+
+% ---------------------------------------------------------------
+\section{Metodología}
+% ---------------------------------------------------------------
+\subsection{Variable objetivo: ajuste de la hemoglobina por altitud}
+La anemia se define comparando la hemoglobina \emph{ajustada} (Hb$_{\text{aj}}$ = Hb$_{\text{medida}}$ $-$ ajuste)
+con un punto de corte. Se construyeron dos versiones:
+
+\paragraph{Ajuste antiguo (INEI 2019, fórmula CDC/PNSS).}
+Tomado del documento metodológico del INEI \cite[págs.~26--33]{inei2023}:
+\begin{equation}
+\text{ajuste (g/dl)} = -0.032\,a + 0.022\,a^2, \qquad a = \frac{\text{altitud (m)}}{1000}\times 3.3 ,
+\end{equation}
+sin ajuste por debajo de 1000\,m. Hay anemia si Hb$_{\text{aj}} < 11.0$\,g/dl para todos los niños de 6 a 59 meses.
+
+\paragraph{Ajuste nuevo (OMS 2024, adoptado por la RM 251-2024-MINSA).}
+Tomado de la guía de la OMS \cite[tablas 2 y 4]{oms2024}:
+\begin{equation}
+\text{ajuste (g/dl)} = \frac{0.0056384\,h + 0.0000003\,h^2}{10}, \qquad h = \text{altitud (m)},
+\end{equation}
+sin ajuste por debajo de 500\,m. Hay anemia si Hb$_{\text{aj}} < 10.5$\,g/dl de 6 a 23 meses y
+Hb$_{\text{aj}} < 11.0$\,g/dl de 24 a 59 meses.
+
+\paragraph{Verificación.}
+Para comprobar que el ajuste antiguo estaba bien programado, se comparó con las variables oficiales del INEI
+en los 20\,085 niños medidos de todo el país. Truncando el resultado a un decimal (como hace el INEI), la
+hemoglobina ajustada coincide en el 100\,\% de los casos con \codigo{hc56} y la clasificación de anemia en el
+100\,\% con \codigo{hc57}. Además, la prevalencia ponderada en Puno para 6 a 35 meses es de 69.9\,\%, idéntica
+a la cifra oficial publicada. Como este paso \emph{define} la variable objetivo, se realiza en la preparación de
+datos y no dentro del pipeline de los predictores. Ninguna variable de hemoglobina se usa como predictor.
+
+\subsection{Pipeline de preprocesamiento}
+Todo el preprocesamiento que aprende de los datos se encapsuló en un \codigo{Pipeline} de scikit-learn
+\cite{sklearn}, de modo que en cada partición de la validación cruzada se ajusta \emph{solo} con los datos de
+entrenamiento:
+
+\begin{enumerate}
+  \item \textbf{Transformador propio} (\codigo{CreadorVariables}, una clase con \codigo{fit} y \codigo{transform}):
+        crea el \emph{piso altitudinal} según las regiones naturales de Pulgar Vidal \cite{pulgar} (menos de
+        3500\,m: selva, yunga o quechua; 3500--3999\,m: suni; 4000\,m o más: puna o janca) y el \emph{grupo de edad}
+        del niño (6--11, 12--23, 24--35 y 36--59 meses).
+  \item \textbf{\codigo{ColumnTransformer}}:
+        \begin{itemize}
+          \item 7 variables numéricas (edad, orden de nacimiento, talla para la edad, edad de la madre, altitud,
+                personas en el hogar y niños menores de 5 años): \codigo{SimpleImputer} (media o mediana) y
+                \codigo{StandardScaler}.
+          \item 12 variables categóricas (sexo, educación y lengua de la madre, área, riqueza, agua, desagüe,
+                electricidad, piso, combustible, más las dos creadas): \codigo{SimpleImputer} (valor más frecuente)
+                y \codigo{OneHotEncoder} con \codigo{handle\_unknown="ignore"}.
+        \end{itemize}
+  \item \textbf{Modelo}: regresión logística (interpretable) o bosque aleatorio (300 árboles, al menos 5 niños
+        por hoja). Ambos con \codigo{class\_weight="balanced"} para no limitarse a predecir la clase mayoritaria.
+\end{enumerate}
+
+\subsection{Evaluación}
+Se usó validación cruzada estratificada repetida (5 particiones $\times$ 10 repeticiones = 50 evaluaciones por
+modelo), porque con 507 niños una sola división entrenamiento/prueba es muy inestable. Se reportan la ROC-AUC
+(capacidad de ordenar: 0.5 = azar), el F1, el \emph{recall} (proporción de niños con anemia detectados), la
+precisión y la exactitud, siempre frente a una línea base que predice al azar (\codigo{DummyClassifier}).
+
+\subsection{Experimentos}
+\begin{enumerate}
+  \item \textbf{Sin pipeline vs.\ con pipeline.} (a) Imputar y escalar con todos los datos antes de la validación
+        cruzada frente a hacerlo dentro del pipeline. (b) Reemplazar la comunidad del niño (conglomerado) por su
+        porcentaje de anemia calculado con todos los niños, frente a un \codigo{TargetEncoder} dentro del pipeline.
+        Como referencia extrema, se incluye la hemoglobina medida como predictor.
+  \item \textbf{Variantes del pipeline}: media vs.\ mediana, con o sin escalado, con o sin el transformador propio.
+  \item \textbf{Objetivo antiguo vs.\ nuevo}: prevalencia y desempeño de ambos modelos con cada definición.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\section{Resultados}
+% ---------------------------------------------------------------
+\subsection{Análisis exploratorio}
+La Figura~\ref{fig:hb} muestra por qué el ajuste por altitud es imprescindible: con la hemoglobina medida solo el
+2\,\% de los niños estaría por debajo de 11\,g/dl, mientras que con el ajuste del INEI lo está el 58\,\%.
+La anemia es máxima entre los 12 y 23 meses (77\,\%) y desciende a 43\,\% entre los 48 y 59 meses
+(Figura~\ref{fig:edad}). Los hijos de madres de lengua aimara (70\,\%) y los del quintil más pobre (62\,\%) están
+por encima del promedio; el área, la educación de la madre, el combustible y el piso muestran diferencias pequeñas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{01_hemoglobina_medida_vs_ajustada.png}
+\caption{Distribución de la hemoglobina medida y ajustada por altitud (INEI 2019).}
+\label{fig:hb}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{03_anemia_por_edad.png}
+\caption{Prevalencia de anemia por grupo de edad (clasificación oficial del INEI).}
+\label{fig:edad}
+\end{figure}
+
+\subsection{Ajuste antiguo vs.\ nuevo}
+En la altitud típica de Puno (unos 3800\,m) la fórmula antigua resta alrededor de 3.1\,g/dl y la nueva 2.6\,g/dl
+(Figura~\ref{fig:ajustes}); además, el corte para 6 a 23 meses baja de 11.0 a 10.5\,g/dl. En consecuencia, la
+prevalencia de anemia en Puno baja de \textbf{58\,\%} a \textbf{35\,\%} (Figura~\ref{fig:metodos}): unos 120 niños
+pasan de ``con anemia'' a ``sin anemia'' sin que su hemoglobina haya cambiado. Con el peso muestral, la prevalencia
+de 6 a 35 meses pasa de 69.9\,\% a 42.8\,\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{06_ajuste_antiguo_vs_nuevo.png}
+\caption{Ajuste restado a la hemoglobina según la altitud con cada método.}
+\label{fig:ajustes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{07_anemia_antiguo_vs_nuevo.png}
+\caption{Prevalencia de anemia por edad con el ajuste antiguo y el nuevo.}
+\label{fig:metodos}
+\end{figure}
+
+\subsection{Sin pipeline vs.\ con pipeline}
+La Tabla~\ref{tab:fuga} y la Figura~\ref{fig:fuga} resumen el experimento de fuga de datos. Imputar y escalar con
+todos los datos antes de dividir no cambió el resultado (ROC-AUC 0.653 en ambos casos): una media y una desviación
+estándar calculadas con 507 o con 405 niños son prácticamente iguales. En cambio, cuando el preprocesamiento usa la
+variable objetivo la fuga es grande: el porcentaje de anemia de la comunidad calculado con todos los niños eleva la
+ROC-AUC a 0.806, mientras que dentro del pipeline, con \codigo{TargetEncoder}, el valor real es 0.659. Usar la
+hemoglobina como predictor da 0.983, un resultado que sería inútil en la práctica.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Sin pipeline vs.\ con pipeline (ajuste antiguo, regresión logística; media de 50 evaluaciones).}
+\label{tab:fuga}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c}
+\toprule
+Configuración & ROC-AUC & F1 & Recall & Precisión & Exactitud \\
+\midrule
+\csname @@input\endcsname tabla_fuga.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{08_fuga_de_datos.png}
+\caption{ROC-AUC de cada configuración ($\pm$ una desviación estándar entre las 50 evaluaciones).}
+\label{fig:fuga}
+\end{figure}
+
+\subsection{Variantes del pipeline}
+Las cuatro variantes obtienen ROC-AUC entre 0.653 y 0.661 (Tabla~\ref{tab:variantes}); las diferencias son mucho
+menores que la variación entre evaluaciones ($\pm$0.05). Sin escalado, la regresión logística no llega a converger,
+lo que ilustra un motivo práctico para escalar.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Variantes del pipeline (ajuste antiguo, regresión logística).}
+\label{tab:variantes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c}
+\toprule
+Variante & ROC-AUC & F1 & Recall & Precisión & Exactitud & Converge \\
+\midrule
+\csname @@input\endcsname tabla_variantes.tex 
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Modelos y objetivo antiguo vs.\ nuevo}
+El bosque aleatorio es algo mejor que la regresión logística, aunque la diferencia es menor que la variación entre
+evaluaciones (Tabla~\ref{tab:objetivos}). Con el objetivo nuevo, ambos modelos predicen peor y la anemia pasa a ser
+la clase minoritaria. En la matriz de confusión del bosque aleatorio (Figura~\ref{fig:confusion}), con el ajuste
+antiguo se detecta el 72\,\% de los niños con anemia, pero se marca también al 41\,\% de los niños sin anemia; con el
+ajuste nuevo se detecta solo el 54\,\%.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Modelos con el objetivo antiguo (58\,\% con anemia) y el nuevo (35\,\%).}
+\label{tab:objetivos}
+\begin{tabular}{l l c c c c c}
+\toprule
+Objetivo & Modelo & ROC-AUC & F1 & Recall & Precisión & Exactitud \\
+\midrule
+\csname @@input\endcsname tabla_objetivos.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{11_matrices_confusion.png}
+\caption{Matriz de confusión del bosque aleatorio con predicciones de validación cruzada.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Interpretación de los modelos}
+Según la importancia por permutación (Figura~\ref{fig:importancia}), la edad del niño es, de lejos, la variable más
+importante con ambos objetivos, seguida de la altitud, la talla para la edad y la lengua materna de la madre.
+En la regresión logística (Figura~\ref{fig:momios}), y ajustando por las demás variables, la lengua materna aimara
+se asocia con más anemia (razón de momios 1.68) y la castellana con menos (0.68); cada desviación estándar de edad
+(unos 15 meses) reduce los momios de anemia a la mitad (0.48).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{12_importancia_variables.png}
+\caption{Importancia por permutación en el bosque aleatorio (caída de la ROC-AUC).}
+\label{fig:importancia}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{13_razones_de_momios.png}
+\caption{Razones de momios de la regresión logística (ajuste antiguo).}
+\label{fig:momios}
+\end{figure}
+
+\paragraph{La altitud según el ajuste.}
+Con el ajuste antiguo la anemia aumenta con la altitud (23\,\% por debajo de 3500\,m, 58\,\% en la suni y 68\,\% en
+la puna), pero con el ajuste nuevo esa relación desaparece (36\,\%, 36\,\% y 25\,\%), como muestra la
+Figura~\ref{fig:piso}. Por eso el modelo con el objetivo antiguo da más importancia a la altitud.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{14_anemia_por_piso_altitudinal.png}
+\caption{Prevalencia de anemia por piso altitudinal con cada ajuste.}
+\label{fig:piso}
+\end{figure}
+
+% ---------------------------------------------------------------
+\section{Discusión}
+% ---------------------------------------------------------------
+\paragraph{Una predicción modesta.}
+Las características sociodemográficas que recoge la encuesta permiten predecir la anemia mejor que el azar, pero
+de forma limitada. Las causas directas (la ingesta y absorción de hierro, los parásitos intestinales, las
+infecciones recientes o el consumo efectivo de suplementos) no forman parte de las variables usadas. Además, en
+Puno la anemia es alta en casi todos los grupos, lo que reduce el contraste que el modelo puede aprovechar.
+
+\paragraph{La edad como ventana de intervención.}
+El máximo riesgo entre los 6 y 23 meses es coherente con la biología: el niño crece rápido, sus reservas de hierro
+del nacimiento se agotan hacia los 6 meses y la alimentación complementaria muchas veces no las repone. Para Puno,
+esto refuerza que la suplementación con hierro y los controles de crecimiento deben concentrarse en los dos
+primeros años.
+
+\paragraph{Lengua materna y desnutrición crónica.}
+El mayor riesgo de los hijos de madres aimaras, aun comparando niños de igual edad, riqueza y altitud, sugiere
+la necesidad de intervenciones con pertinencia cultural en las zonas aimaras del departamento. La asociación con la
+talla para la edad es esperable, pues anemia y desnutrición crónica comparten causas.
+
+\paragraph{La altitud: ¿riesgo o efecto de la medición?}
+La relación entre altitud y anemia depende de la fórmula de ajuste. La nueva ecuación aumenta el ajuste entre 500 y
+3000\,m y lo reduce por encima de 3500\,m \cite{gonzales2024}, y la propia OMS advierte que en altitudes muy elevadas
+(más de 2500\,m) podrían requerirse ajustes específicos por región \cite{oms2024}. En nuestros datos, la mayor anemia
+de la puna desaparece con el ajuste nuevo. Es decir, parte de la ``anemia de la puna'' podría ser un efecto de la
+fórmula de medición y no necesariamente un mayor riesgo real; cuál de los dos ajustes refleja mejor la realidad
+biológica de Puno sigue siendo una pregunta abierta.
+
+\paragraph{La lección del pipeline.}
+La fuga de datos no siempre es visible: con imputadores y escaladores simples fue casi nula, pero con un paso que
+usa la variable objetivo infló la ROC-AUC en 15 puntos. Encapsular todo en un pipeline es igual de sencillo y
+garantiza una evaluación honesta en ambos casos.
+
+\paragraph{Limitaciones.}
+(1) La muestra es pequeña (507 niños), por lo que las diferencias entre variantes y modelos son inciertas.
+(2) Es un estudio transversal: los resultados son asociaciones, no causas.
+(3) Los modelos no usan el diseño muestral (pesos y conglomerados); en particular, la validación cruzada no separa
+por conglomerado, de modo que niños de la misma comunidad pueden quedar en entrenamiento y prueba.
+(4) Los datos son de 2019, antes de la pandemia y de la adopción oficial del ajuste nuevo.
+
+% ---------------------------------------------------------------
+\section{Conclusiones}
+% ---------------------------------------------------------------
+\begin{enumerate}
+  \item Las características del niño, la madre y el hogar predicen la anemia en Puno solo de forma modesta
+        (ROC-AUC de 0.68 con el ajuste antiguo y 0.62 con el nuevo).
+  \item La edad del niño es el factor más importante, con un riesgo máximo de 6 a 23 meses; también se asocian la
+        lengua materna aimara y la desnutrición crónica.
+  \item El ajuste antiguo del INEI se reprodujo exactamente (100\,\% de coincidencia). Cambiar al ajuste de la OMS 2024
+        reduce la anemia en Puno de 58\,\% a 35\,\% y elimina la aparente relación entre altitud y anemia.
+  \item Un pipeline de scikit-learn evita la fuga de datos: sin él, un paso que usa la variable objetivo infló
+        la ROC-AUC de 0.66 a 0.81.
+\end{enumerate}
+
+% ---------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{inei2023}
+Instituto Nacional de Estadística e Informática (2023).
+\emph{Metodología del Indicador de Anemia en Niñas y Niños de 6 a 59 Meses}. Lima: INEI, Centro de Investigación y
+Desarrollo. \url{https://cdn.www.gob.pe/uploads/document/file/6088704/5387581-metodologia-del-indicador-de-anemia.pdf}
+
+\bibitem{endes}
+Instituto Nacional de Estadística e Informática (2020).
+\emph{Encuesta Demográfica y de Salud Familiar -- ENDES 2019} [microdatos]. \url{https://proyectos.inei.gob.pe/microdatos/}
+
+\bibitem{oms2024}
+World Health Organization (2024).
+\emph{Guideline on haemoglobin cutoffs to define anaemia in individuals and populations}. Geneva: WHO.
+\url{https://www.who.int/publications/i/item/9789240088542}
+
+\bibitem{minsa}
+Ministerio de Salud del Perú (2024). Resolución Ministerial N.\textdegree~251-2024-MINSA.
+
+\bibitem{gonzales2024}
+Gonzales, G. F. y Suárez Moreno, V. J. (2024). Hemoglobin levels for determining anemia: new World Health Organization
+guidelines and adaptation of the national standard. \emph{Revista Peruana de Medicina Experimental y
+Salud Pública}, 41(2), 102--104.
+
+\bibitem{pulgar}
+Pulgar Vidal, J. (1941). \emph{Las ocho regiones naturales del Perú}. Lima.
+
+\bibitem{sklearn}
+Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python.
+\emph{Journal of Machine Learning Research}, 12, 2825--2830.
+\end{thebibliography}
+
+% ---------------------------------------------------------------
+\appendix
+\section{Reproducción}
+% ---------------------------------------------------------------
+El código, los datos originales y las instrucciones están en
+\url{https://github.com/YonhelMamaniCruz/anemia-puno-pipelines}. Para reproducir los resultados:
+\begin{enumerate}
+  \item Clonar el repositorio y crear un entorno virtual: \codigo{python -m venv .venv}.
+  \item Instalar las dependencias: \codigo{pip install -r requirements.txt}.
+  \item Abrir la carpeta en Positron y ejecutar \codigo{notebooks/anemia\_puno.ipynb} (\emph{Run All}).
+\end{enumerate}
+El código está organizado por etapas en \codigo{src/}: carga, unión, limpieza, análisis exploratorio, variable
+objetivo, pipeline, modelado y evaluación. Todas las particiones y modelos usan semillas fijas, por lo que los
+resultados se reproducen exactamente.
+
+\end{document}

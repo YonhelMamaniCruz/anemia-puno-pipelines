@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{carmesi}{HTML}{9B1B30}
+\definecolor{gris}{HTML}{5F6B76}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\hyphenpenalty=10000
+
+% ------------------------------------------------------------------
+% Enlace del video: reemplazar cuando el video esté en YouTube
+\newcommand{\enlacevideo}{\textcolor{carmesi}{[pendiente: enlace de YouTube]}}
+% ------------------------------------------------------------------
+\newcommand{\enlacerepo}{\url{https://github.com/YonhelMamaniCruz/anemia-puno-pipelines}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries\color{carmesi} Exposición de curso\par}
+\vspace{0.15cm}
+{\large Ciencia de Datos $\cdot$ 2026-II\par}
+\end{center}
+
+\vspace{0.4cm}
+{\color{carmesi}\rule{\linewidth}{0.8pt}}
+
+\section*{Datos del estudiante}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{>{\bfseries}p{3.6cm} p{11.5cm}}
+Nombre: & Yonhel Mamani Cruz \\
+Código: & 230327 \\
+\end{tabular}
+
+\section*{Tema asignado}
+\begin{tabular}{>{\bfseries}p{3.6cm} p{11.5cm}}
+Tema: & Semana 3 -- Preprocesamiento con pipelines \\
+Ejemplo original: & Predicción de la anemia en niños de 6 a 59 meses en Puno, con datos de la ENDES 2019 (INEI),
+                    comparando el ajuste de hemoglobina por altitud antiguo (INEI 2019) y nuevo (OMS 2024) \\
+Herramientas: & Python, scikit-learn y Positron \\
+\end{tabular}
+
+\section*{Enlaces}
+\begin{tabular}{>{\bfseries}p{3.6cm} p{11.5cm}}
+Video (YouTube): & \enlacevideo \\
+Repositorio (GitHub): & \enlacerepo \\
+\end{tabular}
+
+\section*{Resumen}
+Se explica el preprocesamiento con pipelines (imputación, estandarización, codificación \emph{one-hot},
+\texttt{ColumnTransformer} y prevención de la fuga de información) y se aplica a 507 niños de Puno. El pipeline incluye
+un transformador propio que crea el piso altitudinal y el grupo de edad. Se compara el preprocesamiento fuera y dentro
+de la validación cruzada, varias variantes del pipeline y dos definiciones de anemia: con el ajuste antiguo la
+prevalencia es 58\,\% y con el nuevo, 35\,\%. El repositorio incluye los datos, el código, el notebook, las
+instrucciones de reproducción y 10 \emph{commits}, uno por etapa del proceso de ciencia de datos.
+
+\vfill
+{\color{carmesi}\rule{\linewidth}{0.8pt}}
+{\small\color{gris} Fuente de datos: INEI, Encuesta Demográfica y de Salud Familiar (ENDES) 2019.\par}
+
+\end{document}

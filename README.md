@@ -1,8 +1,21 @@
 # Anemia infantil en Puno: preprocesamiento con pipelines
 
-**Autor:** Yonhel Mamani Cruz (código 230327)
-**Tema:** Semana 3 – Preprocesamiento con pipelines
+**Autor:** Yonhel Mamani Cruz (código 230327)  
+**Tema:** Preprocesamiento con pipelines  
 **Herramientas:** Python, scikit-learn, Positron
+
+## Entregables
+
+| Entregable | Enlace |
+|---|---|
+| Video explicativo (YouTube) | *pendiente: se agregará al publicarlo* |
+| Informe del proyecto (PDF) | [entregables/Informe_Anemia_Puno_Pipelines.pdf](entregables/Informe_Anemia_Puno_Pipelines.pdf) |
+| Ficha de entrega de una página (PDF) | [entregables/Ficha_Entrega_Yonhel_Mamani.pdf](entregables/Ficha_Entrega_Yonhel_Mamani.pdf) |
+| Diapositivas del video (PDF / PPTX) | [PDF](entregables/DiapositivasPipelines.pdf) · [PPTX](entregables/Presentacion_Anemia_Puno.pptx) |
+| Notebook con el análisis completo | [notebooks/anemia_puno.ipynb](notebooks/anemia_puno.ipynb) |
+
+El código LaTeX del informe y de la ficha está en `entregables/latex/`
+(se compila desde esa carpeta; toma los gráficos de `reports/figures/`).
 
 ## Pregunta
 
@@ -102,6 +115,7 @@ con ROC-AUC, F1, recall, precisión y exactitud, frente a una línea base que ad
 data/raw/            .zip originales del INEI (los .sav descomprimidos no se suben)
 data/processed/      puno_ninos.csv (base unida) y puno_limpio.csv (base limpia)
 notebooks/           anemia_puno.ipynb: análisis completo, etapas 2 a 9
+entregables/         informe, ficha de entrega y diapositivas (PDF) con su código LaTeX
 src/
   carga.py           Etapa 2: descomprime y lee los .sav
   union.py           Etapa 3: une los módulos y filtra Puno

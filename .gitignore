@@ -13,3 +13,16 @@ data/raw/*/
 # Sistema operativo
 Thumbs.db
 desktop.ini
+
+# Material personal para grabar el video (no es parte de la entrega)
+entregables/Guion_Video_Anemia_Puno.pdf
+entregables/latex/guion.tex
+entregables/latex/img/
+
+# Archivos temporales de Office y de LaTeX
+~$*
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
